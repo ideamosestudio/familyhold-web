@@ -782,6 +782,71 @@ section[id] { scroll-margin-top: 90px; }
   .site-footer .footer-bottom { gap: 10px; }
 }
 
+@media (max-width: 760px) {
+  .site-footer { padding-top: 24px; }
+  .site-footer > .shell,
+  .site-footer .footer-base > .shell { width: calc(100% - 36px); }
+  .site-footer .footer-intro {
+    padding: clamp(20px, 6vw, 34px);
+    border: 1px solid rgb(220 237 213 / 22%);
+    border-radius: 24px;
+    background: rgb(255 255 255 / 5%);
+    text-align: left;
+  }
+  .site-footer .footer-intro .footer-identity img { margin: 0 0 10px; width: 48px; }
+  .site-footer .footer-intro .eyebrow { justify-content: flex-start; margin-bottom: 12px; }
+  .site-footer .footer-intro .footer-title {
+    max-width: 14ch;
+    margin: 0;
+    font-size: clamp(2.7rem, 10vw, 4.35rem);
+    text-wrap: initial;
+  }
+  .site-footer .footer-intro .section-actions {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .site-footer .footer-intro .section-actions .btn {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: .8rem;
+  }
+  .site-footer .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 26px;
+    border-top: 0;
+  }
+  .site-footer .footer-brand { margin-bottom: 10px; font-size: 1.9rem; }
+  .site-footer .footer-summary p { margin-bottom: 0; }
+  .site-footer .footer-signature { margin-top: 8px; }
+  .site-footer .footer-nav {
+    gap: 12px;
+    padding-block: 14px;
+    border-block: 1px solid rgb(220 237 213 / 22%);
+  }
+  .site-footer :is(.footer-nav, .footer-contact) h3 { margin: 0 0 5px; }
+  .site-footer :is(.footer-nav, .footer-contact) a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .site-footer .footer-contact {
+    padding: 18px;
+    border: 1px solid rgb(220 237 213 / 22%);
+    border-radius: 18px;
+    background: rgb(255 255 255 / 5%);
+  }
+  .site-footer .footer-contact .footer-whatsapp { margin: 4px 0; min-height: 44px; }
+  .site-footer .footer-social { margin-top: 3px; padding-top: 3px; gap: 0 14px; }
+  .site-footer .footer-base .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-inline-end: 70px;
+  }
+}
+
 /* Home consultation section */
 .section.consultation {
   padding-block: clamp(64px, 8vw, 112px);

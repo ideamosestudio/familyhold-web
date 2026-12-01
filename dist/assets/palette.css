@@ -222,8 +222,14 @@
 [data-palette="marfil"] .footer-social { border-color: var(--line); }
 
 @media (max-width: 760px) {
-  [data-palette="marfil"] .footer-intro { grid-template-columns: minmax(0, 1fr); }
-  [data-palette="marfil"] .footer-intro .footer-title {
-    font-size: clamp(2.95rem, 10vw, 4.35rem);
+  [data-palette="marfil"] .site-footer .footer-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-color: var(--line);
+    border-top: 3px solid var(--warm-accent);
+    background: linear-gradient(125deg, #fff4e6 35%, #ffd3ae);
   }
+  [data-palette="marfil"] .site-footer .footer-grid { padding-top: 26px; }
+  [data-palette="marfil"] .site-footer :is(.footer-nav, .footer-contact) { border-color: var(--line); }
+  [data-palette="marfil"] .site-footer .footer-contact { background: #fff5e8; }
 }
