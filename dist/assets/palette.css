@@ -237,7 +237,10 @@
     border-color: var(--line);
     border-top: 3px solid var(--warm-accent);
     background: linear-gradient(125deg, #fff4e6 35%, #ffd3ae);
+    text-align: center;
   }
+  [data-palette="marfil"] .site-footer .footer-intro .footer-title { margin-inline: auto; }
+  [data-palette="marfil"] .site-footer .footer-intro .section-actions { justify-content: center; }
   [data-palette="marfil"] .site-footer .footer-grid { padding-top: 26px; }
   [data-palette="marfil"] .site-footer :is(.footer-nav, .footer-contact) { border-color: var(--line); }
   [data-palette="marfil"] .site-footer .footer-contact { background: #fff5e8; }
