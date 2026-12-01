@@ -827,6 +827,10 @@ section[id] { scroll-margin-top: 90px; }
 .analia-career{grid-area:career}
 .analia-career p{margin:14px 0 0;max-width:65ch}
 .analia-career .section-actions{margin-top:24px}
+@media(min-width:761px){
+  .analia-portrait{position:sticky;top:94px}
+  .analia-portrait img{max-height:max(180px,calc(100svh - 136px));object-fit:cover;object-position:center 24%}
+}
 @media(max-width:760px){
   .analia-profile{scroll-margin-top:82px}
   .analia-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'heading' 'portrait' 'education' 'career'}
