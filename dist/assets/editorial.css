@@ -1033,3 +1033,38 @@ section[id] { scroll-margin-top: 90px; }
 @media (max-width: 760px) {
   .couple-faq-panel { grid-template-columns: minmax(0, 1fr); }
 }
+
+.virtual-connection {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #46675c;
+  border-radius: clamp(22px, 3vw, 36px);
+  background: radial-gradient(ellipse at 72% 22%, #376456, #173e34 68%, #12362e);
+  color: #fbf6e9;
+  box-shadow: 0 28px 50px -35px #183e34;
+}
+.virtual-connection-art { display: block; width: 100%; height: auto; }
+.virtual-connection-caption {
+  position: relative;
+  padding: clamp(22px, 4vw, 44px);
+  border-top: 1px solid rgba(225, 237, 216, .24);
+  background: rgba(9, 39, 32, .35);
+}
+.virtual-connection-caption h3 {
+  margin: 0 0 10px;
+  color: #f4dec0;
+  font: 400 clamp(2rem, 3.4vw, 3rem)/1 var(--serif);
+}
+.virtual-connection-caption p { max-width: 38ch; margin: 0; }
+.virtual-connection-signal { opacity: 0; stroke-dasharray: 11 100; stroke-dashoffset: 11; }
+@media (prefers-reduced-motion: no-preference) {
+  .virtual-connection.visible .virtual-connection-signal {
+    animation: virtual-connection-travel 2.1s .35s ease-in-out 2;
+  }
+}
+@keyframes virtual-connection-travel {
+  0% { opacity: 0; stroke-dashoffset: 11; }
+  16%, 80% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
