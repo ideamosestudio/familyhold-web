@@ -903,13 +903,19 @@ section[id] { scroll-margin-top: 90px; }
   text-wrap: balance;
 }
 .about-story-chapters p { margin: 0; }
-.about-story .about-story-actions {
-  margin: 0;
-  padding: clamp(16px, 2.4vw, 28px) var(--story-gutter);
-  border-top: 1px solid var(--line);
-  background: #efeee5;
-  justify-content: flex-end;
+.about-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #6a8069;
+  text-underline-offset: .24em;
 }
+.about-story-link:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 760px) {
   .about-story-intro, .about-story-chapters { grid-template-columns: minmax(0, 1fr); }
@@ -920,5 +926,4 @@ section[id] { scroll-margin-top: 90px; }
     grid-template-rows: auto auto;
     row-gap: 8px;
   }
-  .about-story .about-story-actions { justify-content: flex-start; }
 }
