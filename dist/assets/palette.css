@@ -108,6 +108,12 @@
   color: var(--ink);
 }
 [data-palette="marfil"] :is(.desktop-story, .site-footer) { background: var(--paper); }
+[data-palette="marfil"] .mobile-hero {
+  --hero-panel: #fff7eb;
+  --hero-highlight: var(--moss);
+  --hero-edge: var(--warm-accent);
+  background: #fff0df;
+}
 [data-palette="marfil"] .section.editorial-intro {
   background: linear-gradient(115deg, var(--white) 48%, #fff1e1);
 }

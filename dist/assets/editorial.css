@@ -678,22 +678,53 @@ section[id] { scroll-margin-top: 90px; }
 }
 @media (max-width: 1023px), (pointer: coarse) {
   .mobile-hero {
-    min-height: auto;
-    padding: 108px 0 64px;
-    background: linear-gradient(155deg, #153f32, #0b2c23);
+    --hero-panel: #10382e;
+    --hero-highlight: #e1e7b8;
+    --hero-edge: rgb(226 240 211 / 23%);
+    min-height: 0;
+    padding: max(92px, calc(76px + env(safe-area-inset-top))) 0 clamp(20px, 5vw, 48px);
+    background: #0c2d25;
   }
-  .mobile-hero-media {
-    width: min(100% - 44px, 880px);
-    margin: 0 auto 34px;
+  .mobile-hero .mobile-hero-frame {
+    width: min(calc(100% - 28px), 880px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--hero-edge);
+    border-radius: clamp(22px, 4vw, 34px);
+    background: var(--hero-panel);
   }
-  .mobile-hero .shell { width: min(100% - 44px, 880px); }
-  .mobile-hero .eyebrow { margin-bottom: 23px; }
-  .mobile-hero .story-actions { margin-top: 30px; }
-  .mobile-hero .story-actions { flex-direction: row; }
-  .mobile-hero .display { max-width: 15ch; font-size: clamp(3.25rem, 8vw, 5.5rem); }
+  .mobile-hero-media { border-radius: 0; }
+  .mobile-hero-media img {
+    display: block;
+    width: 100%;
+    height: clamp(184px, 49vw, 380px);
+    aspect-ratio: auto;
+    object-position: center 46%;
+  }
+  .mobile-hero-copy {
+    padding: clamp(19px, 5vw, 50px);
+    border-top: 2px solid var(--hero-edge);
+  }
+  .mobile-hero .eyebrow { margin: 0 0 12px; color: var(--hero-highlight); }
+  .mobile-hero .display { max-width: 16ch; font-size: clamp(2.9rem, 10.5vw, 6rem); line-height: .94; }
+  .mobile-hero .display em { color: var(--hero-highlight); }
+  .mobile-hero .lede { max-width: 42ch; margin: 14px 0 0; font-size: .95rem; }
+  .mobile-hero .story-actions { flex-direction: row; gap: 6px 16px; margin-top: 16px; }
+  .mobile-hero .story-actions .btn { min-height: 46px; padding-inline: 16px; }
+  .mobile-hero .mobile-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+  }
 }
-@media (max-width: 580px) {
-  .mobile-hero-media img { aspect-ratio: 3 / 2; }
+@media (max-width: 360px) {
+  .mobile-hero-media img { height: 166px; }
+  .mobile-hero .display { font-size: 2.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
