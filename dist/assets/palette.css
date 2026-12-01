@@ -222,6 +222,7 @@
 [data-palette="marfil"] .footer-social { border-color: var(--line); }
 
 @media (max-width: 760px) {
+  [data-palette="marfil"] .site-footer { --footer-mobile-line: var(--line); }
   [data-palette="marfil"] .site-footer .footer-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -232,4 +233,10 @@
   [data-palette="marfil"] .site-footer .footer-grid { padding-top: 26px; }
   [data-palette="marfil"] .site-footer :is(.footer-nav, .footer-contact) { border-color: var(--line); }
   [data-palette="marfil"] .site-footer .footer-contact { background: #fff5e8; }
+  [data-palette="marfil"] .site-footer .footer-contact .footer-whatsapp {
+    background: var(--warm-button);
+    color: #fff;
+    border-color: transparent;
+  }
+  [data-palette="marfil"] .site-footer .footer-contact .footer-whatsapp:hover { background: var(--warm-button-hover); }
 }

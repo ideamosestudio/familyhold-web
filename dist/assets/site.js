@@ -3,6 +3,14 @@ const header=$('.site-header');
 const onScroll=()=>header?.classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+for (const disclosure of $$('.footer-disclosure')) {
+  disclosure.addEventListener('click', () => {
+    const expanded = disclosure.getAttribute('aria-expanded') === 'true';
+    disclosure.setAttribute('aria-expanded', String(!expanded));
+  });
+  disclosure.removeAttribute('hidden');
+}
+
 const toggle=$('.menu-toggle'), panel=$('.mobile-panel');
 let lastFocus;
 function closeMenu(){if(!panel)return;panel.classList.remove('open');toggle?.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');lastFocus?.focus();}
