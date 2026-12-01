@@ -56,14 +56,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 9px;
-  background: #201c1b;
 }
-.ideamos-credit:hover { background: #352826; }
 .ideamos-credit img { display: block; width: 104px; height: auto; }
-[data-palette="marfil"] .ideamos-credit { border-color: #201c1b; }
+.ideamos-credit:hover img { opacity: .82; }
 @media (max-width: 700px) {
   .family-connections-intro, .family-connections-grid { grid-template-columns: minmax(0, 1fr); }
   .site-footer .footer-bottom { align-items: flex-start; }
@@ -361,6 +356,7 @@ main img { height: auto; }
 .closing-panel .lede { margin: 22px auto 0; max-width: 44ch; }
 .site-footer {
   padding-top: clamp(50px, 7vw, 100px);
+  padding-bottom: 0;
   background:
     radial-gradient(ellipse at 50% 0%, #315d47, transparent 60%),
     linear-gradient(155deg, #163c32, #0d2b25 85%);
@@ -402,9 +398,14 @@ main img { height: auto; }
 }
 .footer-grid a, .footer-summary p { font-size: .9rem; }
 .footer-summary p { max-width: 38ch; margin: 0 0 12px; color: #edf2e9; }
-.site-footer .footer-bottom {
-  color: #dae6da;
-  padding-top: 22px;
+.footer-base {
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  background: #102d26;
+}
+.site-footer .footer-base .footer-bottom {
+  padding-block: 14px;
+  border-top: 0;
+  color: #f0e9e3;
 }
 .footer-title { font-weight: 400; font-size: clamp(3.1rem, 6vw, 6.2rem); line-height: .96; max-width: 18ch; margin-bottom: 26px; }
 .footer-title em { color: var(--gold); }

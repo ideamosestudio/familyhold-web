@@ -73,7 +73,10 @@
 }
 [data-palette="marfil"] .menu-toggle { color: var(--ink); background: var(--warm-peach); }
 [data-palette="marfil"] .desktop-nav a::after { background: var(--forest); }
-[data-palette="marfil"] .footer-bottom { border-color: var(--line); }
+[data-palette="marfil"] .footer-base {
+  border-top: 2px solid var(--warm-accent);
+  background: #241c19;
+}
 [data-palette="marfil"] :is(.btn.light, .nav-contact),
 [data-palette="marfil"] .btn.light:hover {
   background: var(--warm-peach);
@@ -149,7 +152,7 @@
   color: var(--ink);
 }
 [data-palette="marfil"] .consultation-intro :is(.eyebrow, em) { color: var(--moss); }
-[data-palette="marfil"] :is(.consultation-intro .lede, .consultation-services, .site-footer .footer-col h3, .site-footer .footer-bottom) { color: var(--ink); }
+[data-palette="marfil"] :is(.consultation-intro .lede, .consultation-services, .site-footer .footer-col h3) { color: var(--ink); }
 [data-palette="marfil"] :is(.consultation-questions, .consultation-questions li) { border-color: var(--line); }
 [data-palette="marfil"] .btn:is(.outline, .ghost):hover { background: #ffead8; color: var(--ink); }
 [data-palette="marfil"] .whatsapp-float {
