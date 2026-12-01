@@ -112,9 +112,13 @@ main img { height: auto; }
 .virtual-steps .process-step-icon {
   color: var(--forest);
   border-color: rgb(36 87 71 / 20%);
-  background: linear-gradient(145deg, #edf2e0, #cfded0);
+  background: linear-gradient(145deg, #fbfaf0, #e2ecdd 70%, #d0dfd1);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 42%), 0 7px 16px -10px #244c3f;
 }
-.virtual-steps .process-step-icon .icon-accent { stroke: #627943; }
+.virtual-steps .process-step-icon svg { width: 54px; height: 54px; stroke-width: 1.65; }
+.virtual-steps .process-step-icon .icon-accent { stroke: #84662d; }
+.virtual-step-wash { fill: #d2e0d3; stroke: none; }
+.virtual-step-seal { fill: #f5eed8; }
 
 .services-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
