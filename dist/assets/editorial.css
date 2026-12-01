@@ -810,3 +810,26 @@ section[id] { scroll-margin-top: 90px; }
 
   .consultation-intro .display { font-size: clamp(3rem, 9vw, 4.25rem); }
 }
+.analia-profile{scroll-margin-top:96px;padding:clamp(42px,6vw,84px) 0;background:var(--ivory)}
+.analia-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);grid-template-areas:'portrait heading' 'portrait education' 'portrait career';grid-template-rows:auto auto 1fr;column-gap:clamp(32px,6vw,90px);row-gap:clamp(22px,3vw,38px);align-items:start}
+.analia-heading{grid-area:heading;padding-top:clamp(4px,1.5vw,20px)}
+.analia-heading .eyebrow{margin-bottom:14px}
+.analia-heading .display{font-size:clamp(3rem,6vw,6rem);line-height:.97}
+.analia-portrait{grid-area:portrait;margin:0;padding:10px;border:1px solid var(--line);border-radius:26px;background:var(--white)}
+.analia-portrait img{width:100%;height:auto;border-radius:17px}
+.analia-education{grid-area:education;padding:clamp(20px,3.2vw,40px);border:1px solid var(--line);border-radius:24px;background:var(--mist)}
+.analia-profile h3{margin:0;font:400 clamp(2rem,3.5vw,3rem)/1.05 var(--serif);letter-spacing:-.025em}
+.analia-education dl{margin:18px 0 0}
+.analia-education dl div{border-top:1px solid var(--line);padding:12px 0}
+.analia-education dl div:last-child{padding-bottom:0}
+.analia-education dt{font-weight:700;line-height:1.4}
+.analia-education dd{margin:4px 0 0;line-height:1.45}
+.analia-career{grid-area:career}
+.analia-career p{margin:14px 0 0;max-width:65ch}
+.analia-career .section-actions{margin-top:24px}
+@media(max-width:760px){
+  .analia-profile{scroll-margin-top:82px}
+  .analia-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'heading' 'portrait' 'education' 'career'}
+  .analia-portrait{width:min(100%,440px)}
+  .analia-portrait img{aspect-ratio:4 / 3;object-fit:cover;object-position:center 24%}
+}
