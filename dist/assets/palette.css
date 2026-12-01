@@ -72,6 +72,11 @@
   filter: brightness(0) saturate(100%) invert(31%) sepia(82%) saturate(1677%) hue-rotate(351deg) brightness(83%);
 }
 [data-palette="marfil"] .menu-toggle { color: var(--ink); background: var(--warm-peach); }
+[data-palette="marfil"] .mobile-panel {
+  --menu-line: var(--line);
+  --menu-orbit: var(--warm-accent);
+  background: linear-gradient(155deg, #fffaf2 32%, #ffe0c4);
+}
 [data-palette="marfil"] .desktop-nav a::after { background: var(--forest); }
 [data-palette="marfil"] .footer-base {
   border-top: 2px solid var(--warm-accent);
@@ -222,7 +227,10 @@
 [data-palette="marfil"] .footer-social { border-color: var(--line); }
 
 @media (max-width: 760px) {
-  [data-palette="marfil"] .site-footer { --footer-mobile-line: var(--line); }
+  [data-palette="marfil"] .site-footer {
+    --footer-mobile-line: var(--line);
+    --footer-mobile-surface: #fff5e8;
+  }
   [data-palette="marfil"] .site-footer .footer-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

@@ -12,16 +12,51 @@ for (const disclosure of $$('.footer-disclosure')) {
 }
 
 const toggle=$('.menu-toggle'), panel=$('.mobile-panel');
-let lastFocus;
-function closeMenu(){if(!panel)return;panel.classList.remove('open');toggle?.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');lastFocus?.focus();}
-function openMenu(){lastFocus=document.activeElement;panel.classList.add('open');toggle.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('.mobile-links a',panel)?.focus();}
-toggle?.addEventListener('click',()=>panel.classList.contains('open')?closeMenu():openMenu());
-$$('.mobile-panel a').forEach(a=>a.addEventListener('click',closeMenu));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();if(e.key==='Tab'&&panel?.classList.contains('open')){const f=$$('a,button',panel.parentElement).filter(x=>x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+if (toggle && panel) {
+  const links = $$('a[href]', panel);
+  panel.id = 'mobile-navigation';
+  panel.inert = true;
+  toggle.setAttribute('aria-controls', panel.id);
+
+  const setMenu = (open, restoreFocus = true) => {
+    panel.classList.toggle('open', open);
+    panel.inert = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.body.classList.toggle('menu-open', open);
+    if (open) {
+      panel.scrollTop = 0;
+      links[0]?.focus({ preventScroll: true });
+    } else if (restoreFocus) {
+      toggle.focus({ preventScroll: true });
+    }
+  };
+  toggle.addEventListener('click', () => setMenu(panel.inert));
+  links.forEach(link => link.addEventListener('click', () => setMenu(false, false)));
+  addEventListener('resize', () => {
+    if (!panel.inert && !toggle.getClientRects().length) setMenu(false, false);
+  });
+  addEventListener('keydown', event => {
+    if (panel.inert) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false);
+    } else if (event.key === 'Tab') {
+      const first = toggle;
+      const last = links.at(-1) ?? toggle;
+      if (!([toggle, ...links].includes(document.activeElement)) ||
+          (event.shiftKey && document.activeElement === first) ||
+          (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  });
+}
 
 const cleanPath=p=>p.replace(/^\/familyhold-web/,'').replace(/index\.html$/,'')||'/';
 const route=cleanPath(location.pathname);
-$$('[data-nav]').forEach(a=>{const p=cleanPath(new URL(a.href).pathname);if((route==='/'&&p==='/')||(route!=='/'&&p===route))a.setAttribute('aria-current','page')});
+$$('[data-nav], .mobile-links a:not(.btn)').forEach(a=>{const p=cleanPath(new URL(a.href).pathname);if((route==='/'&&p==='/')||(route!=='/'&&p===route))a.setAttribute('aria-current','page')});
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
