@@ -43,11 +43,6 @@
   flex-wrap: wrap;
   gap: 8px 14px;
 }
-.footer-credit-label {
-  font-weight: 700;
-  letter-spacing: .06em;
-  color: inherit;
-}
 .site-footer .footer-bottom {
   align-items: center;
   min-height: 68px;
@@ -406,6 +401,8 @@ main img { height: auto; }
   padding-block: 14px;
   border-top: 0;
   color: #f0e9e3;
+  font: 500 .8rem/1.45 var(--sans);
+  letter-spacing: .01em;
 }
 .footer-title { font-weight: 400; font-size: clamp(3.1rem, 6vw, 6.2rem); line-height: .96; max-width: 18ch; margin-bottom: 26px; }
 .footer-title em { color: var(--gold); }
