@@ -33,7 +33,7 @@
   border: 1px solid rgb(0 0 0 / 16%);
 }
 .palette-selector button[data-option="marfil"]::before {
-  background: linear-gradient(135deg, #ff681f 50%, #fff4e6 50%);
+  background: linear-gradient(135deg, #fd652d 50%, #fff4e6 50%);
 }
 .palette-selector button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
 .palette-selector button:focus-visible { outline-offset: 0; }
@@ -51,11 +51,11 @@
   --moss: #a83200;
   --paper: #fff4e6;
   --gold: #a83200;
-  --warm-accent: #ff681f;
+  --warm-accent: #fd652d;
   --warm-peach: #ffdfc3;
-  --warm-button: linear-gradient(125deg, #ce4000, #c33500);
+  --warm-button: linear-gradient(125deg, #d73800, #c33500);
   --warm-button-hover: #b83200;
-  --warm-button-shadow: 0 5px 12px rgb(175 58 13 / 22%);
+  --warm-button-shadow: 0 5px 12px rgb(215 56 0 / 23%);
 }
 [data-palette="marfil"] .site-header .nav-wrap {
   box-shadow: 0 8px 26px rgb(94 49 26 / 13%);
@@ -86,7 +86,7 @@
   background: var(--warm-button);
   color: #fff;
   border-color: transparent;
-  box-shadow: var(--warm-button-shadow);
+  box-shadow: var(--warm-button-shadow), inset 0 1px rgb(255 190 157 / 55%);
 }
 [data-palette="marfil"] .btn:not(.light, .outline, .ghost):hover,
 [data-palette="marfil"] .btn.nav-contact:hover,
@@ -130,7 +130,7 @@
 [data-palette="marfil"] .about-story-chapters article { border-color: var(--warm-accent); }
 [data-palette="marfil"] .couple-faq-item[open] { background: #ffecd9; border-color: #e8ad86; }
 [data-palette="marfil"] .couple-faq-item > p { border-inline-start-color: var(--warm-accent); }
-[data-palette="marfil"] .virtual-connection { background: radial-gradient(ellipse at 72% 22%, #ffe8c3, #ff9a5e); color: var(--ink); }
+[data-palette="marfil"] .virtual-connection { background: radial-gradient(ellipse at 72% 22%, #ffe8c3, #ffab82); color: var(--ink); }
 [data-palette="marfil"] .virtual-connection-caption { background: #fff2de; border-color: var(--line); }
 [data-palette="marfil"] .virtual-connection-caption h3 { color: var(--moss); }
 [data-palette="marfil"] .virtual-connection-art > use:first-of-type,
@@ -155,7 +155,7 @@
 [data-palette="marfil"] .whatsapp-float {
   background: var(--warm-button);
   color: #fff;
-  box-shadow: var(--warm-button-shadow);
+  box-shadow: var(--warm-button-shadow), inset 0 1px rgb(255 190 157 / 55%);
 }
 [data-palette="marfil"] .whatsapp-float:hover { background: var(--warm-button-hover); }
 [data-palette="marfil"] .whatsapp-float:focus-visible { outline-color: var(--forest); }
