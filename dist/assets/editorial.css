@@ -839,16 +839,22 @@ section[id] { scroll-margin-top: 90px; }
 }
 
 .about-story {
-  padding: clamp(56px, 8vw, 110px) 0;
+  padding: clamp(44px, 6vw, 84px) 0;
   background: var(--mist);
+}
+.about-story-frame {
+  --story-gutter: clamp(24px, 4.5vw, 64px);
+  overflow: hidden;
+  border: 1px solid #c4cebe;
+  border-radius: clamp(22px, 3vw, 36px);
+  background: #faf8f1;
+  box-shadow: 0 20px 48px -32px rgba(19, 55, 44, .45);
 }
 .about-story-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   background: var(--forest);
   color: var(--white);
-  border-radius: clamp(20px, 3vw, 36px);
-  overflow: hidden;
 }
 .about-story-copy {
   align-self: center;
@@ -878,33 +884,41 @@ section[id] { scroll-margin-top: 90px; }
 .about-story-chapters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 5vw, 68px);
-  margin-top: clamp(24px, 4vw, 48px);
-  border-block-start: 1px solid var(--line);
-  padding-block-start: clamp(22px, 3vw, 40px);
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 12px;
+  padding: clamp(28px, 4vw, 52px) var(--story-gutter);
+}
+.about-story-chapters article {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: start;
+  border-block-start: 2px solid #6a8069;
+  padding-block-start: 16px;
 }
 .about-story-chapters h3 {
-  margin: 0 0 12px;
-  font: 400 clamp(1.85rem, 3vw, 2.75rem)/1.05 var(--serif);
+  margin: 0;
+  font: 400 clamp(1.85rem, 2.7vw, 2.5rem)/1.08 var(--serif);
   letter-spacing: -.025em;
+  text-wrap: balance;
 }
 .about-story-chapters p { margin: 0; }
-.about-story .section-actions { margin-top: clamp(24px, 4vw, 42px); }
-.about-story-contact {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding-inline: 10px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .22em;
+.about-story .about-story-actions {
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px) var(--story-gutter);
+  border-top: 1px solid var(--line);
+  background: #efeee5;
+  justify-content: flex-end;
 }
 
 @media (max-width: 760px) {
   .about-story-intro, .about-story-chapters { grid-template-columns: minmax(0, 1fr); }
   .about-story-photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .about-story-chapters article + article {
-    border-block-start: 1px solid var(--line);
-    padding-block-start: 24px;
+  .about-story-chapters { row-gap: 24px; }
+  .about-story-chapters article {
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    row-gap: 8px;
   }
+  .about-story .about-story-actions { justify-content: flex-start; }
 }
