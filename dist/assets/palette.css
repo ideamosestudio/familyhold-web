@@ -33,25 +33,25 @@
   border: 1px solid rgb(0 0 0 / 16%);
 }
 .palette-selector button[data-option="marfil"]::before {
-  background: linear-gradient(135deg, #ef864a 50%, #fff4e6 50%);
+  background: linear-gradient(135deg, #ff681f 50%, #fff4e6 50%);
 }
 .palette-selector button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
 .palette-selector button:focus-visible { outline-offset: 0; }
 .menu-open .palette-selector { visibility: hidden; }
 
 :root[data-palette="marfil"] {
-  --forest: #963710;
-  --pine: #a84417;
+  --forest: #a83200;
+  --pine: #b83700;
   --sage: #f5b385;
   --mist: #ffead7;
   --ivory: #fff8ee;
   --white: #fffdf8;
-  --ink: #372b24;
+  --ink: #2a2523;
   --line: rgb(146 65 25 / 23%);
-  --moss: #9e3912;
+  --moss: #a83200;
   --paper: #fff4e6;
-  --gold: #a83e13;
-  --warm-accent: #e97838;
+  --gold: #a83200;
+  --warm-accent: #ff681f;
   --warm-peach: #ffdfc3;
 }
 [data-palette="marfil"] .site-header .nav-wrap,
@@ -68,14 +68,24 @@
 [data-palette="marfil"] .menu-toggle { color: var(--ink); background: var(--warm-peach); }
 [data-palette="marfil"] .desktop-nav a::after { background: var(--forest); }
 [data-palette="marfil"] .footer-bottom { border-color: var(--line); }
-[data-palette="marfil"] :is(.btn.light, .nav-contact) {
+[data-palette="marfil"] :is(.btn.light, .nav-contact),
+[data-palette="marfil"] .btn.light:hover {
   background: var(--warm-peach);
-  color: #742b0d;
+  color: var(--ink);
   border-color: var(--line);
 }
-[data-palette="marfil"] .btn:not(.light, .outline, .ghost) {
-  background: #ad4015;
-  color: #fffdf8;
+[data-palette="marfil"] .btn:not(.light, .outline, .ghost),
+[data-palette="marfil"] .btn.nav-contact,
+[data-palette="marfil"] .consultation-actions .btn.light {
+  background: var(--warm-accent);
+  color: #241b17;
+  border-color: #d14a0a;
+}
+[data-palette="marfil"] .btn:not(.light, .outline, .ghost):hover,
+[data-palette="marfil"] .btn.nav-contact:hover,
+[data-palette="marfil"] .consultation-actions .btn.light:hover {
+  background: #ff894a;
+  color: #241b17;
 }
 [data-palette="marfil"] :is(.dark, .page-hero, .story-scene, .mobile-hero, .site-footer, .section.process-approach, .about-story-intro, .couple-faq-intro) {
   background: var(--mist);
@@ -107,9 +117,24 @@
 [data-palette="marfil"] .about-story-chapters article { border-color: var(--warm-accent); }
 [data-palette="marfil"] .couple-faq-item[open] { background: #ffecd9; border-color: #e8ad86; }
 [data-palette="marfil"] .couple-faq-item > p { border-inline-start-color: var(--warm-accent); }
-[data-palette="marfil"] .virtual-connection { background: radial-gradient(ellipse at 72% 22%, #ffe9c4, #f7aa76); color: var(--ink); }
+[data-palette="marfil"] .virtual-connection { background: radial-gradient(ellipse at 72% 22%, #ffe8c3, #ff9a5e); color: var(--ink); }
 [data-palette="marfil"] .virtual-connection-caption { background: #fff2de; border-color: var(--line); }
 [data-palette="marfil"] .virtual-connection-caption h3 { color: var(--moss); }
 [data-palette="marfil"] .virtual-connection-art > use:first-of-type,
 [data-palette="marfil"] .virtual-connection-art > g { stroke: var(--forest); }
 [data-palette="marfil"] .virtual-connection-art > g:last-of-type { fill: var(--forest); }
+[data-palette="marfil"] .virtual-connection-art rect { opacity: .55; }
+[data-palette="marfil"] .virtual-connection-art #connection-tone stop:first-child { stop-color: var(--warm-accent); }
+[data-palette="marfil"] :is(.service-topic, .service-topic:nth-child(2n), .services-grid .service-card:nth-child(2), .closing-panel) {
+  background: linear-gradient(145deg, #fffdf8, #ffe6cd);
+  border-color: var(--line);
+}
+[data-palette="marfil"] .work-block .pill { background: var(--warm-peach); }
+[data-palette="marfil"] .about-story-link { text-decoration-color: var(--warm-accent); }
+[data-palette="marfil"] .section.consultation { background: #ffe5ce; color: var(--ink); }
+[data-palette="marfil"] .consultation-intro :is(.eyebrow, em) { color: var(--moss); }
+[data-palette="marfil"] :is(.consultation-intro .lede, .consultation-services, .site-footer .footer-col h3, .site-footer .footer-bottom) { color: var(--ink); }
+[data-palette="marfil"] :is(.consultation-questions, .consultation-questions li) { border-color: var(--line); }
+[data-palette="marfil"] .btn:is(.outline, .ghost):hover { background: var(--warm-peach); color: var(--ink); }
+[data-palette="marfil"] .whatsapp-float { background: var(--warm-accent); color: #241b17; box-shadow: 0 6px 22px rgb(135 53 15 / 25%); }
+[data-palette="marfil"] .whatsapp-float:focus-visible { outline-color: var(--forest); }
