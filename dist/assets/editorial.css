@@ -89,6 +89,8 @@ main img { height: auto; }
 .premarital-copy {
   max-width: 57ch;
   margin-top: clamp(23px, 3vw, 36px);
+  font-size: 15px;
+  line-height: 1.65;
 }
 .premarital-copy p { margin: 0; }
 .premarital-copy p + p { margin-top: 1em; }
