@@ -73,7 +73,7 @@ main img { height: auto; }
 .section-head p.lede { margin-block: 0; }
 
 .premarital-layout {
-  align-items: start;
+  align-items: center;
   margin-bottom: 0;
 }
 .premarital-layout .display {
@@ -86,7 +86,10 @@ main img { height: auto; }
   color: var(--moss);
   font: italic 400 clamp(1.55rem, 3vw, 2.6rem) / 1.12 var(--serif);
 }
-.premarital-copy { max-width: 57ch; }
+.premarital-copy {
+  max-width: 57ch;
+  margin-top: clamp(23px, 3vw, 36px);
+}
 .premarital-copy p { margin: 0; }
 .premarital-copy p + p { margin-top: 1em; }
 
