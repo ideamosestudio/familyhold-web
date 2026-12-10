@@ -72,6 +72,24 @@ main img { height: auto; }
 .section-head .display { font-size: clamp(2.9rem, 6vw, 6.4rem); }
 .section-head p.lede { margin-block: 0; }
 
+.premarital-layout {
+  align-items: start;
+  margin-bottom: 0;
+}
+.premarital-layout .display {
+  max-width: 13ch;
+  font-size: clamp(2.65rem, 5.8vw, 5.8rem);
+  overflow-wrap: anywhere;
+}
+.premarital-subtitle {
+  margin: 18px 0 0;
+  color: var(--moss);
+  font: italic 400 clamp(1.55rem, 3vw, 2.6rem) / 1.12 var(--serif);
+}
+.premarital-copy { max-width: 57ch; }
+.premarital-copy p { margin: 0; }
+.premarital-copy p + p { margin-top: 1em; }
+
 .editorial-photo, .profile-photo, .service-image {
   overflow: hidden;
   margin: 0;
