@@ -218,6 +218,30 @@ main img { height: auto; }
 .process-art-accent { stroke: #765724; stroke-width: 1.9; }
 .process-art-handle { stroke: #24483a; stroke-width: 7; }
 .process-art-lens { fill: #d9e6d6; stroke: #24483a; stroke-width: 2.5; }
+.process-illustration,
+.service-topic-icon { position: relative; isolation: isolate; }
+.process-illustration::before,
+.service-topic-icon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid rgb(249 250 230 / 62%);
+  border-radius: inherit;
+  box-shadow: inset 0 -1px rgb(54 83 63 / 15%);
+  pointer-events: none;
+}
+.process-illustration svg,
+.service-topic-icon svg { filter: drop-shadow(0 2px 1px rgb(25 55 43 / 22%)); }
+.icon-engraving { stroke: #537760; stroke-width: 1.1; stroke-opacity: .8; }
+.icon-highlight { stroke: #fff9de; stroke-width: 1.35; }
+.icon-pin { fill: #a37936; stroke: none; }
+@media (min-width: 761px) {
+  .process-approach .process-illustration,
+  .virtual-steps .process-illustration { width: 100px; height: 100px; }
+  .process-illustration svg { width: 73px; height: 73px; }
+  .service-topic .service-topic-icon { width: clamp(68px, 6.4vw, 88px); }
+}
 .virtual-steps .process-illustration {
   border-color: #a6b89d;
   background: linear-gradient(145deg, #f3f3df, #ccd9c1);
@@ -227,6 +251,8 @@ main img { height: auto; }
   fill-opacity: .13;
   stroke: none;
 }
+.icon-control { filter: drop-shadow(0 1px 0 rgb(146 117 62 / 24%)); }
+.icon-contact { stroke-linecap: round; stroke-linejoin: round; }
 .icon-contact .icon-tint-outlined { fill: rgb(224 196 126 / 20%); }
 
 .services-grid {
@@ -449,8 +475,8 @@ main img { height: auto; }
   padding: 3px;
   border-radius: 7px;
   color: #24483a;
-  background: #eef2e3;
-  box-shadow: inset 0 0 0 1px #bbc8a9;
+  background: linear-gradient(145deg, #f8f3dc, #dbe6d0);
+  box-shadow: inset 0 0 0 1px #b7c3a9, 0 1px 2px rgb(31 61 47 / 15%);
 }
 .contact-card { min-height: 300px; }
 .contact-lines a { overflow-wrap: anywhere; }
@@ -962,6 +988,7 @@ section[id] { scroll-margin-top: 90px; }
   border: 1px solid #b9a675;
   border-radius: 50%;
   background: linear-gradient(145deg, #f4f1dd, #d7e2ca);
+  box-shadow: inset 0 0 0 3px rgb(255 255 248 / 42%), 0 3px 8px rgb(7 26 19 / 22%);
   transition: color .2s, background-color .2s, border-color .2s;
 }
 .footer-social a:hover { color: #153c31; background: #f5e8bf; }
