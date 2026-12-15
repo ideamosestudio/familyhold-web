@@ -165,13 +165,16 @@ if ($ready && $method !== 'HEAD') {
       <label>Mensaje <textarea name="message" rows="4" maxlength="1500" aria-describedby="contact-message-hint" required><?= escape($message) ?></textarea></label>
       <p class="contact-form-hint" id="contact-message-hint">Evitá incluir información clínica o datos sensibles.</p>
       <div class="contact-form-actions">
-        <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
+        <div class="contact-verification" role="group" aria-labelledby="contact-verification-title">
+          <p class="contact-verification-title" id="contact-verification-title">Verificación antispam</p>
+          <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
+        </div>
         <button class="btn" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
       </div>
     </form>
     <script>
       const captcha = document.querySelector('.contact-form .g-recaptcha');
-      if (captcha.parentElement.clientWidth < 304) captcha.dataset.size = 'compact';
+      if (captcha.closest('.contact-form-actions').clientWidth < 304) captcha.dataset.size = 'compact';
     </script>
     <script src="https://www.google.com/recaptcha/api.js?hl=es-419" async defer></script>
 <?php
