@@ -103,7 +103,7 @@
   color: #fff;
 }
 [data-palette="marfil"] .btn:is(.outline, .ghost) { box-shadow: none; }
-[data-palette="marfil"] :is(.dark, .page-hero, .story-scene, .mobile-hero, .site-footer, .section.process-approach, .about-story-intro, .couple-faq-intro) {
+[data-palette="marfil"] :is(.dark, .page-hero, .mobile-hero, .site-footer, .section.process-approach, .about-story-intro, .couple-faq-intro) {
   background: var(--mist);
   color: var(--ink);
 }
@@ -119,15 +119,10 @@
 }
 [data-palette="marfil"] .quote-panel { border-color: rgb(168 50 0 / 19%); }
 [data-palette="marfil"] .quote-panel::before { background: var(--warm-accent); }
-[data-palette="marfil"] :is(.story-scene, .mobile-hero, .page-hero, .site-footer, .section.dark) :is(.btn.outline, .btn.ghost) {
+[data-palette="marfil"] :is(.mobile-hero, .page-hero, .site-footer, .section.dark) :is(.btn.outline, .btn.ghost) {
   color: var(--ink);
   border-color: var(--forest);
 }
-[data-palette="marfil"] .story-scene .scene-media::after {
-  background: linear-gradient(90deg, #ffead7 0%, rgb(255 234 215 / 96%) 36%, rgb(255 234 215 / 42%) 66%, transparent);
-}
-[data-palette="marfil"] .story-progress { color: var(--ink); text-shadow: none; }
-[data-palette="marfil"] :is(.site-footer, .process-approach, .mobile-panel) :is(p, a:not(.btn)) { color: var(--ink); }
 [data-palette="marfil"] :is(.about-story-copy, .couple-faq-intro, .footer-title) em { color: var(--moss); }
 [data-palette="marfil"] :is(.process-approach, .virtual-steps) .process .step {
   border-color: var(--line);
