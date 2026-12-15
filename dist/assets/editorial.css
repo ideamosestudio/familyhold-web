@@ -1563,6 +1563,14 @@ section[id] { scroll-margin-top: 90px; }
   font-weight: 700;
 }
 .contact-form-actions .btn { gap: 8px; cursor: pointer; }
+.contact-form-actions .btn:disabled { opacity: .78; cursor: wait; }
+.contact-submit-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .contact-success {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

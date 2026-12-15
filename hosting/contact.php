@@ -168,7 +168,7 @@ if ($method === 'POST') {
                 $notice = 'No se pudo validar reCAPTCHA. Intentá nuevamente.';
             } elseif (!sendContact($config, $name, $email, $message)) {
                 http_response_code(502);
-                $notice = 'No pudimos enviar tu consulta. Podés escribirnos por correo o WhatsApp.';
+                $notice = 'No pudimos enviar tu consulta. Tu mensaje sigue en el formulario. Completá el reCAPTCHA y volvé a intentar.';
             } else {
                 $_SESSION['sent'] = true;
                 header('Location: /contacto/#formulario', true, 303);
@@ -191,14 +191,17 @@ ob_start();
 if ($ready && $method !== 'HEAD') {
 ?>
     <?php if ($sent): ?>
+    <h2 class="display" id="formulario-title">Tu consulta <em>fue enviada.</em></h2>
     <div class="contact-success" role="status">
       <span class="contact-success-mark" aria-hidden="true"></span>
       <div>
-        <strong>Tu consulta fue enviada</strong>
-        <p>Gracias por escribirnos. Te responderemos al correo que nos dejaste.</p>
+        <strong>Gracias por escribirnos</strong>
+        <p>Te responderemos al correo que nos dejaste.</p>
       </div>
     </div>
-    <?php endif; ?>
+    <p><a href="/contacto/#formulario">Enviar otra consulta</a></p>
+    <?php else: ?>
+    <h2 class="display" id="formulario-title">Contanos qué estás <em>buscando.</em></h2>
     <?php if ($notice !== ''): ?><p class="contact-form-notice contact-form-error" role="alert"><?= escape($notice) ?></p><?php endif; ?>
     <p>Dejanos un mensaje breve y un correo para responderte.</p>
     <form class="contact-form" action="/contacto/#formulario" method="post">
@@ -215,17 +218,38 @@ if ($ready && $method !== 'HEAD') {
           <p class="contact-verification-title" id="contact-verification-title">Verificación antispam</p>
           <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
         </div>
-        <button class="btn" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
+        <button class="btn" type="submit"><span data-submit-label>Enviar consulta</span> <span aria-hidden="true">↗</span></button>
       </div>
+      <p class="contact-submit-status" role="status"></p>
     </form>
     <script>
-      const captcha = document.querySelector('.contact-form .g-recaptcha');
+      const form = document.querySelector('.contact-form');
+      const captcha = form.querySelector('.g-recaptcha');
       if (captcha.closest('.contact-form-actions').clientWidth < 304) captcha.dataset.size = 'compact';
+      const submitButton = form.querySelector('button[type="submit"]');
+      const submitLabel = submitButton.querySelector('[data-submit-label]');
+      const submitStatus = form.querySelector('.contact-submit-status');
+      form.addEventListener('submit', event => {
+        if (submitButton.disabled) {
+          event.preventDefault();
+          return;
+        }
+        submitStatus.textContent = 'Enviando tu consulta…';
+        submitLabel.textContent = 'Enviando…';
+        submitButton.disabled = true;
+      });
+      window.addEventListener('pageshow', () => {
+        submitButton.disabled = false;
+        submitLabel.textContent = 'Enviar consulta';
+        submitStatus.textContent = '';
+      });
     </script>
     <script src="https://www.google.com/recaptcha/api.js?hl=es-419" async defer></script>
+    <?php endif; ?>
 <?php
 } elseif ($method === 'POST') {
-    echo '<p role="alert">El formulario no está disponible. Podés escribirnos por <a href="mailto:consultas@familyhold.com.ar">correo</a>.</p>';
+    echo '<h2 class="display" id="formulario-title">Formulario <em>no disponible.</em></h2>'
+        . '<p role="alert">Podés escribirnos por <a href="mailto:consultas@familyhold.com.ar">correo</a>.</p>';
 }
 $form = ob_get_clean();
 $page = file_get_contents(__DIR__ . '/index.html');
