@@ -179,15 +179,17 @@ main img { height: auto; }
   height: 80px;
   color: #eff4e4;
   border: 1px solid rgb(237 246 222 / 26%);
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgb(214 226 190 / 20%), rgb(214 226 190 / 4%));
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 22% 12%, rgb(230 241 209 / 19%), transparent 68%),
+    linear-gradient(145deg, rgb(214 226 190 / 13%), rgb(214 226 190 / 3%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 6px 16px rgb(5 29 23 / 12%);
 }
 .process-step-icon svg {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 59px;
+  height: 59px;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -196,6 +198,7 @@ main img { height: auto; }
   color: var(--forest);
   border-color: rgb(36 87 71 / 20%);
   background: linear-gradient(145deg, #f7f7eb, #e1ecdf);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 6px 16px rgb(26 63 50 / 8%);
 }
 .virtual-steps .process-step-icon .icon-accent { stroke: #84662d; }
 .process-step-icon .step-icon-wash { fill: currentColor; fill-opacity: .10; stroke: none; }
@@ -385,7 +388,14 @@ main img { height: auto; }
 .social-layout h2 { font-size: clamp(2.7rem, 5vw, 5.3rem); }
 .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .social-links .btn { gap: 10px; }
-.social-links svg { flex: 0 0 19px; width: 19px; height: 19px; }
+.social-links svg {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  border-radius: 7px;
+  background: rgb(36 87 71 / 8%);
+}
 .contact-card { min-height: 300px; }
 .contact-lines a { overflow-wrap: anywhere; }
 .section.closing-cta {
