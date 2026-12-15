@@ -349,23 +349,46 @@ main img { height: auto; }
 .service-topic-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 900px;
+  gap: clamp(14px, 2vw, 24px);
+  max-width: 1100px;
   margin-inline: auto;
 }
 .service-topic {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.2vw, 30px);
   min-width: 0;
-  padding: clamp(24px, 3.5vw, 46px);
+  padding: clamp(22px, 3vw, 38px);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  background: linear-gradient(140deg, #faf9f3, #e7eee1);
+  border-radius: clamp(18px, 2vw, 26px);
+  background: linear-gradient(145deg, #fcfbf5, #eef2e8);
+  box-shadow: 0 8px 24px rgb(27 59 45 / 6%);
 }
-.service-topic:nth-child(2n) { background: linear-gradient(140deg, #f8faf3, #dfe9dd); }
+.service-topic-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 5.6vw, 76px);
+  aspect-ratio: 1;
+  border: 1px solid #afbea6;
+  border-radius: 22%;
+  background: linear-gradient(145deg, #e9edde, #c6d6bc);
+  box-shadow: inset 0 1px rgb(255 255 255 / 70%);
+}
+.service-topic-icon svg {
+  width: 78%;
+  height: 78%;
+  stroke: #24483a;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .service-topic h3 {
   margin: 0 0 10px;
-  font: 400 clamp(1.85rem, 3.2vw, 3rem) / 1 var(--serif);
+  font: 400 clamp(1.85rem, 2.75vw, 2.75rem) / 1.04 var(--serif);
+  text-wrap: pretty;
 }
-.service-topic p { max-width: 40ch; margin: 0; }
+.service-topic p { max-width: 46ch; margin: 0; }
 .service-focus-copy .display {
   margin-bottom: 24px;
   font-size: clamp(3rem, 6vw, 6.25rem);
@@ -379,7 +402,7 @@ main img { height: auto; }
 .service-faq > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .service-faq[open] summary > :last-child { transform: rotate(45deg); }
 .service-faq > p { max-width: 58ch; margin: 0 auto 24px; padding-inline: 14px; text-align: center; }
-@media (max-width: 580px) {
+@media (max-width: 760px) {
   .service-topic-grid { grid-template-columns: 1fr; }
 }
 
