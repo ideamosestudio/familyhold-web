@@ -2,7 +2,11 @@
 declare(strict_types=1);
 
 header('Cache-Control: no-store');
-$configFile = dirname(__DIR__, 2) . '/familyhold-contact.php';
+$siteParent = dirname(__DIR__, 2);
+if (basename($siteParent) === 'public_html') {
+    $siteParent = dirname($siteParent);
+}
+$configFile = $siteParent . '/familyhold-contact.php';
 $config = is_readable($configFile) ? require $configFile : [];
 $ready = extension_loaded('curl') && is_array($config)
     && !empty($config['smtp_password']) && !empty($config['recaptcha_site_key'])

@@ -1,0 +1,47 @@
+name: Preparar publicación Donweb
+
+on:
+  push:
+    branches: [main]
+    paths: [dist/**, hosting/**, .github/workflows/deploy-ferozo.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: familyhold-ferozo
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar y verificar archivos de producción
+        run: |
+          node hosting/build.mjs "$RUNNER_TEMP/familyhold-site"
+          php -l "$RUNNER_TEMP/familyhold-site/contacto/index.php"
+          test -s "$RUNNER_TEMP/familyhold-site/sitemap.xml"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/familyhold-site/release.txt"
+      - name: Actualizar la rama de publicación
+        env:
+          GIT_INDEX_FILE: ${{ runner.temp }}/familyhold-release-index
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          branch=refs/heads/ferozo-production
+          parent=$(git ls-remote --refs origin "$branch" | cut -f1)
+          args=()
+          if [[ -n "$parent" ]]; then
+            git fetch --no-tags origin "$branch"
+            args=(-p FETCH_HEAD)
+          fi
+          git --work-tree="$RUNNER_TEMP/familyhold-site" add -f --all
+          tree=$(git write-tree)
+          commit=$(printf 'Family Hold %s\n' "$GITHUB_SHA" | git commit-tree "$tree" "${args[@]}")
+          git push origin "$commit:$branch"
