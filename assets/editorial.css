@@ -506,24 +506,12 @@ main img { height: auto; }
 .work-block:nth-child(even) .editorial-photo { grid-column: 1; grid-row: 1; }
 .work-block .display { font-size: clamp(2.8rem, 5.1vw, 5.8rem); }
 .work-block .pill { color: var(--moss); background: #edf0e7; border-color: var(--line); }
-.scene-2 .scene-media { inset: 0 0 0 35%; }
-.scene-2 .scene-media::after { background: linear-gradient(90deg, var(--forest), transparent 55%); }
-.scene-2 .scene-media img { object-position: 50% 42%; }
 .story-scene .scene-media img { transform: none; transition: none; }
 .story-progress { color: white; text-shadow: 0 1px 8px #112e22; }
 .reveal { opacity: 1; transform: none; }
 
 .scene-1 .scene-media img { object-position: right 25%; }
-.scene-1 .scene-media::after {
-  display: none;
-}
-.scene-1 .story-copy {
-  padding: 0;
-  border: 0;
-  background: none;
-  backdrop-filter: none;
-  box-shadow: none;
-}
+.story-scene .scene-media::after { display: none; }
 .mobile-hero-media { overflow: hidden; border-radius: 18px; }
 .mobile-hero-media img { width: 100%; height: auto; object-fit: contain; object-position: center; }
 
@@ -669,69 +657,47 @@ section[id] { scroll-margin-top: 90px; }
     --story-side: max(6vw, 48px);
     --story-bottom: clamp(24px, 5svh, 54px);
   }
-  .story-scene { padding: var(--story-top) var(--story-side) var(--story-bottom); }
-  .story-progress { top: var(--story-top); right: var(--story-side); }
-  .story-content .eyebrow { margin-bottom: clamp(16px, 3svh, 28px); }
-  .story-content .display {
-    max-width: 11ch;
-    font-size: clamp(3.2rem, min(6.1vw, 12svh), 7rem);
-    line-height: .98;
-  }
-  .scene-3 .story-content .display {
-    max-width: 100%;
-    font-size: clamp(3.5rem, min(6.65vw, 14svh), 7.6rem);
-    text-wrap: balance;
-  }
-  .scene-3 .story-copy p { font-size: clamp(1rem, 1.3vw, 1.15rem); }
-  .scene-3 .story-copy { align-self: center; width: min(100%, 470px); }
-  .scene-3 .story-actions { flex-wrap: nowrap; gap: 12px; }
-  .scene-3 .story-actions .btn {
-    min-width: 0;
-    padding-inline: clamp(14px, 1.5vw, 22px);
-    text-align: center;
-  }
-  .story-scene:is(.scene-1, .scene-2) {
+  .story-scene {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: clamp(18px, 4svh, 42px);
+    padding: var(--story-top) var(--story-side) var(--story-bottom);
+    color: #fff;
   }
+  .story-progress { top: var(--story-top); right: var(--story-side); }
+  .story-content { width: min(56vw, 790px); }
   .scene-1 .story-content { width: min(64vw, 1160px); }
-  :is(.scene-1, .scene-2) .story-content .display {
+  .story-content .eyebrow { margin-bottom: clamp(16px, 3svh, 28px); }
+  .story-content .display {
     font-size: clamp(3.1rem, min(6.05vw, 13svh), 7rem);
     max-width: none;
     line-height: 1.02;
-    text-wrap: wrap;
+    text-wrap: balance;
   }
-  .scene-1 .story-copy {
+  .scene-1 .story-content .display { text-wrap: wrap; }
+  .scene-2 .story-content { width: min(41vw, 660px); }
+  .story-scene .story-copy {
     align-self: flex-start;
-    width: min(51%, 520px);
-  }
-  .scene-2 .story-content { width: min(56vw, 790px); }
-  .scene-2 .story-content .display { text-wrap: balance; }
-  .scene-2 .story-copy {
-    align-self: flex-start;
-    width: min(49vw, 560px);
+    width: min(49vw, 530px);
     padding: 0;
     border: 0;
     background: none;
     backdrop-filter: none;
     box-shadow: none;
   }
-  .scene-2 .scene-media { inset-inline-start: 38%; }
-  .scene-2 .scene-media::after {
-    background: linear-gradient(90deg, var(--forest) 0%, rgba(18, 60, 50, .88) 25%, transparent 71%);
-  }
-  :is(.scene-1, .scene-2) .story-copy p { margin: 0; }
-  :is(.scene-1, .scene-2) .story-actions { margin-top: clamp(16px, 3.5svh, 32px); }
-  :is(.scene-1, .scene-2) .story-copy .btn { min-height: 48px; }
+  .story-copy p { margin: 0; }
+  .scene-2 .story-copy { width: min(34vw, 500px); }
+  .scene-2 :is(.story-content, .story-copy > p) { text-shadow: 0 1px 8px rgb(0 0 0 / 70%); }
+  .story-actions { margin-top: clamp(16px, 3.5svh, 32px); }
+  .story-copy .btn { min-height: 48px; }
+  :is(.scene-2, .scene-3) .scene-media img { object-position: 35% center; }
 }
 @media (min-width: 1024px) and (pointer: fine) and (max-height: 550px) {
   .desktop-story { --story-top: 130px; --story-bottom: 18px; }
   .story-content .eyebrow { margin-bottom: 12px; }
-  .story-scene:is(.scene-1, .scene-2) { gap: 14px; }
-  .scene-3 .story-copy { padding: 18px; }
+  .story-scene { gap: 14px; }
 }
 @media (max-width: 1023px), (pointer: coarse) {
   .mobile-hero {
