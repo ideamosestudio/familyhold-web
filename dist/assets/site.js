@@ -1,4 +1,33 @@
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+if (document.documentElement.classList.contains('intro-loading')) {
+  const desktopHero = matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+  const hero = $('.desktop-story')
+    ? $(desktopHero ? '.scene-1 img' : '.mobile-hero img')
+    : $('.page-hero img');
+  const minimum = setTimeout(async () => {
+    try {
+      await hero?.decode();
+    } catch {
+      // A failed image should not hold the intro open.
+    }
+    closeIntro();
+  }, 260);
+  const deadline = setTimeout(closeIntro, 1000);
+  addEventListener('focusin', closeIntro, { once: true });
+  addEventListener('pointerdown', closeIntro, { once: true });
+  addEventListener('pagehide', closeIntro, { once: true });
+
+  function closeIntro() {
+    clearTimeout(minimum);
+    clearTimeout(deadline);
+    document.documentElement.classList.remove('intro-loading');
+    removeEventListener('focusin', closeIntro);
+    removeEventListener('pointerdown', closeIntro);
+    removeEventListener('pagehide', closeIntro);
+  }
+}
+
 const header=$('.site-header');
 const onScroll=()=>header?.classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
