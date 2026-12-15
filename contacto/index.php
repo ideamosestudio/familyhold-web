@@ -1,0 +1,177 @@
+<?php
+declare(strict_types=1);
+
+header('Cache-Control: no-store');
+$siteParent = dirname(__DIR__, 2);
+if (basename($siteParent) === 'public_html') {
+    $siteParent = dirname($siteParent);
+}
+$configFile = $siteParent . '/familyhold-contact.php';
+$config = is_readable($configFile) ? require $configFile : [];
+$ready = extension_loaded('curl') && is_array($config)
+    && !empty($config['smtp_password']) && !empty($config['recaptcha_site_key'])
+    && !empty($config['recaptcha_secret']);
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$notice = '';
+
+function escape(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function field(string $name): string
+{
+    return is_string($_POST[$name] ?? null) ? trim($_POST[$name]) : '';
+}
+
+function captchaValid(string $secret, string $token): bool
+{
+    if ($token === '' || strlen($token) > 4096) {
+        return false;
+    }
+    $curl = curl_init('https://www.google.com/recaptcha/api/siteverify');
+    curl_setopt_array($curl, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token]),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_TIMEOUT => 8,
+    ]);
+    $body = curl_exec($curl);
+    $result = is_string($body) ? json_decode($body, true) : null;
+    return ($result['success'] ?? false) === true
+        && in_array($result['hostname'] ?? '', ['www.familyhold.com.ar', 'familyhold.com.ar'], true);
+}
+
+function sendContact(array $config, string $name, string $email, string $message): bool
+{
+    $mailbox = 'consultas@familyhold.com.ar';
+    $text = "Nombre: {$name}\nCorreo: {$email}\n\nConsulta:\n{$message}\n";
+    $headers = [
+        "From: Family Hold <{$mailbox}>",
+        "To: <{$mailbox}>",
+        "Reply-To: <{$email}>",
+        'Subject: Nueva consulta desde Family Hold',
+        'Date: ' . date(DATE_RFC2822),
+        'Message-ID: <' . bin2hex(random_bytes(16)) . '@familyhold.com.ar>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+    ];
+    $payload = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($text));
+    $stream = fopen('php://temp', 'w+b');
+    fwrite($stream, $payload);
+    rewind($stream);
+    try {
+        $curl = curl_init('smtps://c1000262.ferozo.com:465');
+        curl_setopt_array($curl, [
+            CURLOPT_USERNAME => $mailbox,
+            CURLOPT_PASSWORD => $config['smtp_password'],
+            CURLOPT_MAIL_FROM => "<{$mailbox}>",
+            CURLOPT_MAIL_RCPT => ["<{$mailbox}>"],
+            CURLOPT_UPLOAD => true,
+            CURLOPT_INFILE => $stream,
+            CURLOPT_INFILESIZE => strlen($payload),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 12,
+        ]);
+        return curl_exec($curl) !== false;
+    } finally {
+        fclose($stream);
+    }
+}
+
+if (!in_array($method, ['GET', 'HEAD', 'POST'], true)) {
+    header('Allow: GET, HEAD, POST');
+    http_response_code(405);
+    exit;
+}
+
+if ($ready && $method !== 'HEAD') {
+    ini_set('session.use_strict_mode', '1');
+    session_name('fh_contact');
+    session_set_cookie_params(['path' => '/contacto/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+    $ready = session_start();
+}
+
+if ($method === 'POST') {
+    if (!$ready) {
+        http_response_code(503);
+    } elseif ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 16000) {
+        http_response_code(413);
+        $notice = 'El mensaje es demasiado largo.';
+    } else {
+        $token = field('csrf');
+        $issued = (int) ($_SESSION['issued'] ?? 0);
+        $now = time();
+        $name = field('name');
+        $email = field('email');
+        $message = field('message');
+        $attempts = array_filter($_SESSION['attempts'] ?? [], static fn($time): bool => $time > $now - 900);
+        if (count($attempts) >= 5) {
+            http_response_code(429);
+            $notice = 'Esperá unos minutos antes de volver a intentar.';
+        } elseif ($token === '' || !hash_equals($_SESSION['csrf'] ?? '', $token)
+            || $now - $issued < 2 || $now - $issued > 1800 || field('website') !== '') {
+            http_response_code(400);
+            $notice = 'Volvé a intentar desde este formulario.';
+        } else {
+            $attempts[] = $now;
+            $_SESSION['attempts'] = $attempts;
+            if ($name === '' || strlen($name) > 320 || preg_match('/[\x00-\x1F\x7F]/', $name)
+                || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)
+                || $message === '' || strlen($message) > 6000) {
+                http_response_code(422);
+                $notice = 'Revisá el nombre, el correo y el mensaje.';
+            } elseif (!captchaValid($config['recaptcha_secret'], field('g-recaptcha-response'))) {
+                http_response_code(422);
+                $notice = 'No se pudo validar reCAPTCHA. Intentá nuevamente.';
+            } elseif (!sendContact($config, $name, $email, $message)) {
+                http_response_code(502);
+                $notice = 'No pudimos enviar tu consulta. Podés escribirnos por correo o WhatsApp.';
+            } else {
+                $_SESSION['sent'] = true;
+                header('Location: /contacto/#formulario', true, 303);
+                exit;
+            }
+        }
+    }
+}
+
+$sent = $ready && $method === 'GET' && !empty($_SESSION['sent']);
+if ($ready && $method !== 'HEAD') {
+    unset($_SESSION['sent']);
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    $_SESSION['issued'] = time();
+    $csrf = $_SESSION['csrf'];
+    session_write_close();
+}
+
+ob_start();
+if ($ready && $method !== 'HEAD') {
+?>
+<section class="section mist" id="formulario" aria-labelledby="formulario-title">
+  <div class="shell contact-form-wrap">
+    <h2 class="display" id="formulario-title">Escribinos.</h2>
+    <?php if ($sent): ?><p role="status">Tu consulta se envió. Gracias por escribirnos.</p><?php endif; ?>
+    <?php if ($notice !== ''): ?><p role="alert"><?= escape($notice) ?></p><?php endif; ?>
+    <p>Contanos qué modalidad buscás. Evitá incluir información clínica o datos sensibles.</p>
+    <form class="contact-form" action="/contacto/#formulario" method="post">
+      <input type="hidden" name="csrf" value="<?= escape($csrf) ?>">
+      <div hidden><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Nombre <input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Correo <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label>Mensaje <textarea name="message" rows="5" maxlength="1500" required></textarea></label>
+      <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
+      <button class="btn" type="submit">Enviar consulta</button>
+    </form>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  </div>
+</section>
+<?php
+} elseif ($method === 'POST') {
+    echo '<p class="shell">El formulario no está disponible. Escribinos a <a href="mailto:consultas@familyhold.com.ar">consultas@familyhold.com.ar</a>.</p>';
+}
+$form = ob_get_clean();
+echo str_replace('<!-- contact-form -->', $form, file_get_contents(__DIR__ . '/index.html'));
