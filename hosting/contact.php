@@ -13,6 +13,7 @@ $ready = extension_loaded('curl') && is_array($config)
     && !empty($config['recaptcha_secret']);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $notice = '';
+$name = $email = $message = '';
 
 function escape(string $value): string
 {
@@ -151,27 +152,37 @@ if ($ready && $method !== 'HEAD') {
 ob_start();
 if ($ready && $method !== 'HEAD') {
 ?>
-<section class="section mist" id="formulario" aria-labelledby="formulario-title">
-  <div class="shell contact-form-wrap">
-    <h2 class="display" id="formulario-title">Escribinos.</h2>
-    <?php if ($sent): ?><p role="status">Tu consulta se envió. Gracias por escribirnos.</p><?php endif; ?>
-    <?php if ($notice !== ''): ?><p role="alert"><?= escape($notice) ?></p><?php endif; ?>
-    <p>Contanos qué modalidad buscás. Evitá incluir información clínica o datos sensibles.</p>
+    <?php if ($sent): ?><p class="contact-form-notice" role="status">Tu consulta se envió. Gracias por escribirnos.</p><?php endif; ?>
+    <?php if ($notice !== ''): ?><p class="contact-form-notice contact-form-error" role="alert"><?= escape($notice) ?></p><?php endif; ?>
+    <p>Dejanos un mensaje breve y un correo para responderte.</p>
     <form class="contact-form" action="/contacto/#formulario" method="post">
       <input type="hidden" name="csrf" value="<?= escape($csrf) ?>">
       <div hidden><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label>Nombre <input name="name" autocomplete="name" maxlength="80" required></label>
-      <label>Correo <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-      <label>Mensaje <textarea name="message" rows="5" maxlength="1500" required></textarea></label>
-      <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
-      <button class="btn" type="submit">Enviar consulta</button>
+      <div class="contact-form-fields">
+        <label>Nombre <input name="name" autocomplete="name" maxlength="80" value="<?= escape($name) ?>" required></label>
+        <label>Correo electrónico <input type="email" name="email" autocomplete="email" maxlength="254" value="<?= escape($email) ?>" required></label>
+      </div>
+      <label>Mensaje <textarea name="message" rows="4" maxlength="1500" aria-describedby="contact-message-hint" required><?= escape($message) ?></textarea></label>
+      <p class="contact-form-hint" id="contact-message-hint">Evitá incluir información clínica o datos sensibles.</p>
+      <div class="contact-form-actions">
+        <div class="g-recaptcha" data-sitekey="<?= escape($config['recaptcha_site_key']) ?>"></div>
+        <button class="btn" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
+      </div>
     </form>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  </div>
-</section>
+    <script>
+      const captcha = document.querySelector('.contact-form .g-recaptcha');
+      if (captcha.parentElement.clientWidth < 304) captcha.dataset.size = 'compact';
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js?hl=es-419" async defer></script>
 <?php
 } elseif ($method === 'POST') {
-    echo '<p class="shell">El formulario no está disponible. Escribinos a <a href="mailto:consultas@familyhold.com.ar">consultas@familyhold.com.ar</a>.</p>';
+    echo '<p role="alert">El formulario no está disponible. Podés escribirnos por <a href="mailto:consultas@familyhold.com.ar">correo</a>.</p>';
 }
 $form = ob_get_clean();
-echo str_replace('<!-- contact-form -->', $form, file_get_contents(__DIR__ . '/index.html'));
+$page = file_get_contents(__DIR__ . '/index.html');
+echo $form === '' ? $page : preg_replace_callback(
+    '/<!-- contact-form:start -->.*?<!-- contact-form:end -->/s',
+    static fn(): string => $form,
+    $page,
+    1
+);
