@@ -1461,17 +1461,128 @@ section[id] { scroll-margin-top: 90px; }
   100% { opacity: 0; stroke-dashoffset: -100; }
 }
 
-.contact-form-wrap { max-width: 720px; }
-.contact-form-wrap .display { font-size: clamp(3.25rem, 6vw, 5rem); }
-.contact-form { display: grid; gap: 16px; margin-top: 26px; }
-.contact-form label { display: grid; gap: 6px; font-weight: 700; }
+.contact-experience {
+  padding-block: clamp(122px, 11vw, 164px) clamp(48px, 7vw, 92px);
+  background: radial-gradient(ellipse at 82% 6%, #315b49, transparent 62%), #12382e;
+  color: #f6f6ec;
+}
+.contact-experience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 84px);
+}
+.contact-experience-intro .display {
+  max-width: 12ch;
+  font-size: clamp(3.3rem, 6vw, 6.4rem);
+  line-height: .98;
+  text-wrap: balance;
+}
+.contact-experience-intro .display em { color: var(--gold); }
+.contact-experience-intro .lede {
+  max-width: 38ch;
+  margin: 19px 0 24px;
+  color: #e1ebe1;
+  font-size: clamp(1rem, 1.28vw, 1.12rem);
+}
+.contact-direct {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  scroll-margin-top: 105px;
+}
+.contact-direct .btn { margin-bottom: 5px; }
+.contact-direct a:not(.btn),
+.contact-about {
+  max-width: 100%;
+  color: #e6ecdf;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #a6bbab;
+  text-underline-offset: .26em;
+}
+.contact-experience-photo {
+  max-width: 430px;
+  margin: 27px 0 12px;
+  overflow: hidden;
+  border: 1px solid rgb(230 239 222 / 35%);
+  border-radius: 18px;
+}
+.contact-experience-photo img {
+  width: 100%;
+  aspect-ratio: 2.25;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.contact-form-panel {
+  min-width: 0;
+  padding: clamp(22px, 4vw, 48px);
+  scroll-margin-top: 108px;
+  border: 1px solid #d8dfce;
+  border-radius: clamp(20px, 3vw, 32px);
+  background: linear-gradient(150deg, #fffdf5, #f2f4eb);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgb(5 30 22 / 25%);
+}
+.contact-form-panel .display {
+  font-size: clamp(2.7rem, 4.1vw, 4.8rem);
+  line-height: .98;
+  text-wrap: balance;
+}
+.contact-form-panel .display em { color: var(--pine); }
+.contact-form-panel > p { margin: 15px 0 0; }
+.contact-form-panel > p a { text-decoration: underline; text-underline-offset: .2em; }
+.contact-form { display: grid; gap: 16px; margin-top: 22px; }
+.contact-form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.contact-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--forest);
+  font-size: .9rem;
+  font-weight: 700;
+}
 .contact-form :is(input:not([type="hidden"]), textarea) {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #698376;
-  border-radius: 10px;
+  min-height: 49px;
+  padding: 11px 13px;
+  border: 1px solid #a1b3a6;
+  border-radius: 11px;
   background: var(--white);
   color: var(--ink);
-  font: inherit;
+  font: 400 1rem / 1.45 var(--sans);
 }
-.contact-form .btn { justify-self: start; cursor: pointer; }
+.contact-form textarea { resize: vertical; min-height: 116px; }
+.contact-form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+.contact-form-hint { margin: -8px 0 0; color: #4c6457; font-size: .79rem; }
+.contact-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.contact-form-actions .btn { gap: 8px; cursor: pointer; }
+.contact-form-notice {
+  padding: 11px 14px;
+  border-left: 3px solid var(--pine);
+  border-radius: 0 8px 8px 0;
+  background: #e6efe0;
+}
+.contact-form-error { border-color: #a14436; background: #f6e9e4; }
+
+@media (max-width: 860px) {
+  .contact-experience-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-experience-photo { display: none; }
+  .contact-about { display: inline-block; margin-top: 12px; }
+}
+@media (max-width: 520px) {
+  .contact-form-fields { grid-template-columns: minmax(0, 1fr); }
+  .contact-form-actions .btn { width: 100%; }
+}
