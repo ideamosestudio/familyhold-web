@@ -152,7 +152,15 @@ if ($ready && $method !== 'HEAD') {
 ob_start();
 if ($ready && $method !== 'HEAD') {
 ?>
-    <?php if ($sent): ?><p class="contact-form-notice" role="status">Tu consulta se envió. Gracias por escribirnos.</p><?php endif; ?>
+    <?php if ($sent): ?>
+    <div class="contact-success" role="status">
+      <span class="contact-success-mark" aria-hidden="true"></span>
+      <div>
+        <strong>Tu consulta fue enviada</strong>
+        <p>Gracias por escribirnos. Te responderemos al correo que nos dejaste.</p>
+      </div>
+    </div>
+    <?php endif; ?>
     <?php if ($notice !== ''): ?><p class="contact-form-notice contact-form-error" role="alert"><?= escape($notice) ?></p><?php endif; ?>
     <p>Dejanos un mensaje breve y un correo para responderte.</p>
     <form class="contact-form" action="/contacto/#formulario" method="post">
