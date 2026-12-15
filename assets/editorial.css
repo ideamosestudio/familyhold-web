@@ -1563,6 +1563,40 @@ section[id] { scroll-margin-top: 90px; }
   font-weight: 700;
 }
 .contact-form-actions .btn { gap: 8px; cursor: pointer; }
+.contact-success {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: 22px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #c7d6c0;
+  border-radius: 18px;
+  background: linear-gradient(125deg, #edf3e6, #f8faf2);
+  color: var(--forest);
+}
+.contact-success-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #f5f1d9;
+}
+.contact-success-mark::before {
+  content: "";
+  width: 15px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.contact-success strong {
+  display: block;
+  font: 500 clamp(1.45rem, 2.2vw, 1.9rem) / 1.1 var(--serif);
+}
+.contact-success p { margin: 6px 0 0; font-size: .9rem; line-height: 1.5; }
 .contact-form-notice {
   padding: 11px 14px;
   border-left: 3px solid var(--pine);
