@@ -400,6 +400,12 @@ main img { height: auto; }
 .page-hero .display { font-size: clamp(3.1rem, 6.9vw, 7.3rem); max-width: 16ch; line-height: .98; }
 .page-hero .lede { margin: 0; max-width: 38ch; }
 .hero-copy .lede { margin-top: 22px; }
+.couple-hero .lede {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.32vw, 1.125rem);
+  line-height: 1.58;
+}
+.couple-hero .lede + .lede { margin-top: 14px; }
 .hero-copy .btn { margin-top: 26px; }
 .hero-photo { width: 100%; max-width: 430px; justify-self: end; }
 .contact-hero .display em { color: var(--gold); }
