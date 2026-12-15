@@ -116,3 +116,46 @@ if (story) {
 }
 
 const year=$('[data-year]');if(year)year.textContent=new Date().getFullYear();
+
+// Smooth desktop wheel input while preserving native touch, anchors and keyboard scrolling.
+const smoothWheel = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let wheelMotion;
+let wheelModule;
+
+async function syncWheelMotion() {
+  if (!smoothWheel.matches) {
+    wheelMotion?.destroy();
+    wheelMotion = undefined;
+    return;
+  }
+  wheelModule ??= import('./vendor/lenis-1.3.30.js').catch(() => undefined);
+  const library = await wheelModule;
+  if (!library || !smoothWheel.matches || wheelMotion) return;
+  wheelMotion = new library.default({
+    autoRaf: true,
+    syncTouch: false,
+    lerp: .085,
+    wheelMultiplier: .76,
+    allowNestedScroll: true,
+    prevent: node => node.matches('input, textarea, select, [contenteditable], dialog, .mobile-panel'),
+    virtualScroll: ({ deltaY, event }) => {
+      if (event.type !== 'wheel' || event.ctrlKey || event.shiftKey || document.body.classList.contains('menu-open')) {
+        return false;
+      }
+      if (wheelMotion.isScrolling === 'smooth' && deltaY * wheelMotion.velocity < 0) stopWheelMotion();
+    },
+  });
+}
+
+function stopWheelMotion() {
+  if (wheelMotion?.isScrolling === 'smooth') wheelMotion.scrollTo(scrollY, { immediate: true });
+}
+
+smoothWheel.addEventListener('change', syncWheelMotion);
+syncWheelMotion();
+addEventListener('keydown', event => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) stopWheelMotion();
+});
+addEventListener('click', event => {
+  if (event.target.closest?.('a[href], .menu-toggle')) stopWheelMotion();
+}, { capture: true });
