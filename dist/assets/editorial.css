@@ -677,6 +677,12 @@ section[id] { scroll-margin-top: 90px; }
     font-size: clamp(3.2rem, min(6.1vw, 12svh), 7rem);
     line-height: .98;
   }
+  .scene-3 .story-content .display {
+    max-width: 100%;
+    font-size: clamp(3.5rem, min(6.65vw, 14svh), 7.6rem);
+    text-wrap: balance;
+  }
+  .scene-3 .story-copy p { font-size: clamp(1rem, 1.3vw, 1.15rem); }
   :is(.scene-2, .scene-3) .story-copy { align-self: center; width: min(100%, 470px); }
   :is(.scene-2, .scene-3) .story-actions { flex-wrap: nowrap; gap: 12px; }
   :is(.scene-2, .scene-3) .story-actions .btn {
