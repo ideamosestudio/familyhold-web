@@ -203,7 +203,8 @@ main img { height: auto; }
 .virtual-steps .process-step-icon .icon-accent { stroke: #84662d; }
 .process-step-icon .step-icon-wash { fill: currentColor; fill-opacity: .10; stroke: none; }
 .process-step-icon .step-icon-seal { fill: #f5eed8; }
-.process-approach .process-illustration {
+.process-approach .process-illustration,
+.virtual-steps .process-illustration {
   width: 88px;
   height: 88px;
   border-color: rgb(228 235 206 / 43%);
@@ -217,6 +218,16 @@ main img { height: auto; }
 .process-art-accent { stroke: #765724; stroke-width: 1.9; }
 .process-art-handle { stroke: #24483a; stroke-width: 7; }
 .process-art-lens { fill: #d9e6d6; stroke: #24483a; stroke-width: 2.5; }
+.virtual-steps .process-illustration {
+  border-color: #a6b89d;
+  background: linear-gradient(145deg, #f3f3df, #ccd9c1);
+}
+.icon-control .icon-tint {
+  fill: currentColor;
+  fill-opacity: .13;
+  stroke: none;
+}
+.icon-contact .icon-tint-outlined { fill: rgb(224 196 126 / 20%); }
 
 .services-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -408,7 +419,9 @@ main img { height: auto; }
   height: 25px;
   padding: 3px;
   border-radius: 7px;
-  background: rgb(36 87 71 / 8%);
+  color: #24483a;
+  background: #eef2e3;
+  box-shadow: inset 0 0 0 1px #bbc8a9;
 }
 .contact-card { min-height: 300px; }
 .contact-lines a { overflow-wrap: anywhere; }
@@ -671,6 +684,12 @@ section[id] { scroll-margin-top: 90px; }
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .whatsapp-float svg { width: 29px; height: 29px; }
+.whatsapp-float:has(.icon-whatsapp) {
+  color: #f6f1dd;
+  border-color: rgb(224 196 126 / 60%);
+  background: radial-gradient(ellipse at 26% 12%, #4a8569, #174f3b 76%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 20%), 0 6px 22px rgb(10 37 29 / 32%);
+}
 .whatsapp-float:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgb(10 37 29 / 42%); }
 .whatsapp-float:focus-visible { outline-color: #64896a; }
 .menu-open .whatsapp-float { visibility: hidden; }
@@ -910,12 +929,13 @@ section[id] { scroll-margin-top: 90px; }
   width: 44px;
   height: 44px;
   place-items: center;
-  color: #edf2e6;
-  border: 1px solid rgb(220 237 213 / 24%);
+  color: #24483a;
+  border: 1px solid #b9a675;
   border-radius: 50%;
+  background: linear-gradient(145deg, #f4f1dd, #d7e2ca);
   transition: color .2s, background-color .2s, border-color .2s;
 }
-.footer-social a:hover { color: #fff; background: rgb(220 237 213 / 13%); }
+.footer-social a:hover { color: #153c31; background: #f5e8bf; }
 .footer-social a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .footer-social svg { display: block; width: 19px; height: 19px; }
 .site-footer .footer-bottom { padding-inline-end: 76px; }
