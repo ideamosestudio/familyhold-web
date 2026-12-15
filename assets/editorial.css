@@ -683,14 +683,14 @@ section[id] { scroll-margin-top: 90px; }
     text-wrap: balance;
   }
   .scene-3 .story-copy p { font-size: clamp(1rem, 1.3vw, 1.15rem); }
-  :is(.scene-2, .scene-3) .story-copy { align-self: center; width: min(100%, 470px); }
-  :is(.scene-2, .scene-3) .story-actions { flex-wrap: nowrap; gap: 12px; }
-  :is(.scene-2, .scene-3) .story-actions .btn {
+  .scene-3 .story-copy { align-self: center; width: min(100%, 470px); }
+  .scene-3 .story-actions { flex-wrap: nowrap; gap: 12px; }
+  .scene-3 .story-actions .btn {
     min-width: 0;
     padding-inline: clamp(14px, 1.5vw, 22px);
     text-align: center;
   }
-  .story-scene.scene-1 {
+  .story-scene:is(.scene-1, .scene-2) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -698,7 +698,7 @@ section[id] { scroll-margin-top: 90px; }
     gap: clamp(18px, 4svh, 42px);
   }
   .scene-1 .story-content { width: min(64vw, 1160px); }
-  .scene-1 .story-content .display {
+  :is(.scene-1, .scene-2) .story-content .display {
     font-size: clamp(3.1rem, min(6.05vw, 13svh), 7rem);
     max-width: none;
     line-height: 1.02;
@@ -708,15 +708,30 @@ section[id] { scroll-margin-top: 90px; }
     align-self: flex-start;
     width: min(51%, 520px);
   }
-  .scene-1 .story-copy p { margin: 0; }
-  .scene-1 .story-actions { margin-top: clamp(16px, 3.5svh, 32px); }
-  .scene-1 .story-copy .btn { min-height: 48px; }
+  .scene-2 .story-content { width: min(56vw, 790px); }
+  .scene-2 .story-content .display { text-wrap: balance; }
+  .scene-2 .story-copy {
+    align-self: flex-start;
+    width: min(49vw, 560px);
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .scene-2 .scene-media { inset-inline-start: 38%; }
+  .scene-2 .scene-media::after {
+    background: linear-gradient(90deg, var(--forest) 0%, rgba(18, 60, 50, .88) 25%, transparent 71%);
+  }
+  :is(.scene-1, .scene-2) .story-copy p { margin: 0; }
+  :is(.scene-1, .scene-2) .story-actions { margin-top: clamp(16px, 3.5svh, 32px); }
+  :is(.scene-1, .scene-2) .story-copy .btn { min-height: 48px; }
 }
 @media (min-width: 1024px) and (pointer: fine) and (max-height: 550px) {
   .desktop-story { --story-top: 130px; --story-bottom: 18px; }
   .story-content .eyebrow { margin-bottom: 12px; }
-  .story-scene.scene-1 { gap: 14px; }
-  :is(.scene-2, .scene-3) .story-copy { padding: 18px; }
+  .story-scene:is(.scene-1, .scene-2) { gap: 14px; }
+  .scene-3 .story-copy { padding: 18px; }
 }
 @media (max-width: 1023px), (pointer: coarse) {
   .mobile-hero {
