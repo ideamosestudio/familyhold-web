@@ -48,6 +48,40 @@ function sendContact(array $config, string $name, string $email, string $message
 {
     $mailbox = 'consultas@familyhold.com.ar';
     $text = "Nombre: {$name}\nCorreo: {$email}\n\nConsulta:\n{$message}\n";
+    $safeName = escape($name);
+    $safeEmail = escape($email);
+    $replyUrl = 'mailto:' . str_replace('%40', '@', rawurlencode($email));
+    $safeMessage = nl2br(escape($message), false);
+    $html = <<<HTML
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;background:#edf0e7;color:#172d25;font-family:Arial,sans-serif">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#edf0e7">
+  <tr><td align="center" style="padding:28px 12px">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fcfaf3;border:1px solid #d2ddce;border-radius:20px">
+      <tr><td style="padding:30px 26px;background:#123c32;color:#fcfaf3;border-radius:19px 19px 0 0">
+        <p style="margin:0 0 12px;color:#e6d6a6;font-size:12px;font-weight:bold;letter-spacing:2px">FAMILY HOLD</p>
+        <h1 style="margin:0;font:normal 34px/1.1 Georgia,serif">Nueva consulta</h1>
+      </td></tr>
+      <tr><td style="padding:26px">
+        <p style="margin:0 0 5px;font-size:21px;line-height:1.3;font-weight:bold;overflow-wrap:anywhere">{$safeName}</p>
+        <p style="margin:0 0 22px;font-size:15px;line-height:1.5;overflow-wrap:anywhere"><a href="{$replyUrl}" style="color:#245747">{$safeEmail}</a></p>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#edf2e8;border-radius:12px;table-layout:fixed">
+          <tr><td style="padding:18px">
+            <h2 style="margin:0 0 9px;font-size:13px;letter-spacing:1px">MENSAJE</h2>
+            <p style="margin:0;font-size:16px;line-height:1.6;overflow-wrap:anywhere;word-wrap:break-word">{$safeMessage}</p>
+          </td></tr>
+        </table>
+        <p style="margin:22px 0 0;font-size:14px;line-height:1.5;color:#42594c">Usá «Responder» para contactar a quien escribió.</p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
+HTML;
+    $boundary = 'familyhold-' . bin2hex(random_bytes(18));
     $headers = [
         "From: Family Hold <{$mailbox}>",
         "To: <{$mailbox}>",
@@ -56,10 +90,14 @@ function sendContact(array $config, string $name, string $email, string $message
         'Date: ' . date(DATE_RFC2822),
         'Message-ID: <' . bin2hex(random_bytes(16)) . '@familyhold.com.ar>',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
+        'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
     ];
-    $payload = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($text));
+    $payload = implode("\r\n", $headers) . "\r\n\r\n";
+    foreach (['text/plain' => $text, 'text/html' => $html] as $type => $body) {
+        $payload .= "--{$boundary}\r\nContent-Type: {$type}; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($body));
+    }
+    $payload .= "--{$boundary}--\r\n";
     $stream = fopen('php://temp', 'w+b');
     fwrite($stream, $payload);
     rewind($stream);
