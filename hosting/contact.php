@@ -160,7 +160,8 @@ if ($method === 'POST') {
             $_SESSION['attempts'] = $attempts;
             if ($name === '' || strlen($name) > 320 || preg_match('/[\x00-\x1F\x7F]/', $name)
                 || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)
-                || $message === '' || strlen($message) > 6000) {
+                || $message === '' || strlen($message) > 6000
+                || preg_match_all('~https?://|www\.~i', $message) > 3) {
                 http_response_code(422);
                 $notice = 'Revisá el nombre, el correo y el mensaje.';
             } elseif (!captchaValid($config['recaptcha_secret'], field('g-recaptcha-response'))) {
